@@ -4,43 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-  body { margin: 0; padding: 8px; font-family: sans-serif; font-size: 13px; }
+  body { margin: 0; padding: 8px; }
   audio { width: 100%; }
-  #msg { color: #b00; margin-top: 6px; word-break: break-all; }
-  #info { color: #555; margin-top: 6px; word-break: break-all; }
 </style>
 </head>
 <body>
 <audio id="a" controls preload="metadata"></audio>
-<div id="msg"></div>
-<div id="info"></div>
 <script>
-  const a = document.getElementById("a");
-  const msg = document.getElementById("msg");
-  const info = document.getElementById("info");
   const f = (new URLSearchParams(location.search).get("f") || "").trim();
-
-  if (!f) {
-    msg.textContent = "No se recibió ningún archivo.";
-  } else if (f.includes("..") || f.startsWith("/")) {
-    msg.textContent = "Ruta no válida: " + f;
-  } else {
+  if (f && !f.includes("..") && !f.startsWith("/")) {
     const rel = /^https?:\/\//i.test(f) ? f : f.split("/").map(encodeURIComponent).join("/");
-    const url = new URL(rel, location.href).href;
-    a.src = url;
-    info.innerHTML = 'Buscando: <a href="' + url + '" target="_blank">' + url + '</a>';
-
-    a.addEventListener("error", async () => {
-      const code = a.error ? a.error.code : "?";
-      let extra = "";
-      try {
-        const r = await fetch(url, { method: "HEAD" });
-        extra = " | Respuesta del servidor: " + r.status + " (" + (r.headers.get("content-type") || "sin tipo") + ")";
-      } catch (e) {
-        extra = " | No se pudo consultar el servidor";
-      }
-      msg.textContent = "Error " + code + extra;
-    });
+    document.getElementById("a").src = new URL(rel, location.href).href;
   }
 </script>
 </body>
