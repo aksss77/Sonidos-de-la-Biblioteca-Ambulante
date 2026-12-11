@@ -4,29 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-  body { margin: 0; padding: 8px; font-family: sans-serif; font-size: 13px; }
+  body { margin: 0; padding: 8px; font-family: sans-serif; }
   audio { width: 100%; }
-  #msg { color: #b00; margin-top: 4px; }
 </style>
 </head>
 <body>
-<audio id="a" controls preload="metadata"></audio>
-<div id="msg"></div>
+<audio id="a" controls preload="none"></audio>
 <script>
-  const a = document.getElementById("a");
-  const msg = document.getElementById("msg");
-  const f = (new URLSearchParams(location.search).get("f") || "").trim();
-
-  if (!f) {
-    msg.textContent = "No se recibió nombre de archivo.";
-  } else if (f.includes("..") || f.startsWith("/") || /^[a-z]+:/i.test(f)) {
-    msg.textContent = "Ruta no válida.";
-  } else {
-    const src = f.split("/").map(encodeURIComponent).join("/");
-    a.src = src;
-    a.addEventListener("error", () => {
-      msg.textContent = "No se pudo cargar: " + src;
-    });
+  const f = new URLSearchParams(location.search).get("f");
+  if (f && /^[\w-]+$/.test(f)) {
+    document.getElementById("a").src = f;
   }
 </script>
 </body>
