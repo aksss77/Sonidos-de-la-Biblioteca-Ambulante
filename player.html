@@ -17,12 +17,16 @@
   const msg = document.getElementById("msg");
   const f = (new URLSearchParams(location.search).get("f") || "").trim();
 
-  if (!/^https?:\/\//i.test(f)) {
-    msg.textContent = "Enlace no válido o vacío: " + f;
+  if (!f) {
+    msg.textContent = "No se recibió ningún archivo.";
+  } else if (f.includes("..") || f.startsWith("/")) {
+    msg.textContent = "Ruta no válida: " + f;
   } else {
-    a.src = f;
+    // Acepta enlace completo (https://...) o ruta relativa (Audios/archivo.wav)
+    const src = /^https?:\/\//i.test(f) ? f : f.split("/").map(encodeURIComponent).join("/");
+    a.src = src;
     a.addEventListener("error", () => {
-      msg.textContent = "No se pudo cargar: " + f;
+      msg.textContent = "No se pudo cargar: " + src;
     });
   }
 </script>
