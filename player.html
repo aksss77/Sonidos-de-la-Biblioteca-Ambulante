@@ -20,7 +20,7 @@
   if (!f) {
     msg.textContent = "No se recibió nombre de archivo.";
   } else {
-    const src = "Audios/" + encodeURIComponent(f) + ".wav";
+    const src = "Audios/" + encodeURIComponent(f);
     a.src = src;
     a.addEventListener("error", () => {
       msg.textContent = "No se pudo cargar: " + src;
