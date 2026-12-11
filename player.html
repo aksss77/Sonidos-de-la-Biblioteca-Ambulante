@@ -4,16 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-  body { margin: 0; padding: 8px; font-family: sans-serif; }
+  body { margin: 0; padding: 8px; font-family: sans-serif; font-size: 13px; }
   audio { width: 100%; }
+  #msg { color: #b00; margin-top: 4px; }
 </style>
 </head>
 <body>
-<audio id="a" controls preload="none"></audio>
+<audio id="a" controls preload="metadata"></audio>
+<div id="msg"></div>
 <script>
-  const f = new URLSearchParams(location.search).get("f");
-  if (f && /^[\w-]+$/.test(f)) {
-    document.getElementById("a").src = "Audios/" + f + ".mp3";
+  const a = document.getElementById("a");
+  const msg = document.getElementById("msg");
+  let f = new URLSearchParams(location.search).get("f") || "";
+  f = f.trim().replace(/\.mp3$/i, "");
+  if (!f) {
+    msg.textContent = "No se recibió nombre de archivo.";
+  } else {
+    const src = "Audios/" + encodeURIComponent(f) + ".wav";
+    a.src = src;
+    a.addEventListener("error", () => {
+      msg.textContent = "No se pudo cargar: " + src;
+    });
   }
 </script>
 </body>
