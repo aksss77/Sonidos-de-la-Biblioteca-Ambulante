@@ -15,12 +15,14 @@
 <script>
   const a = document.getElementById("a");
   const msg = document.getElementById("msg");
-  let f = new URLSearchParams(location.search).get("f") || "";
-  f = f.trim().replace(/\.mp3$/i, "");
+  const f = (new URLSearchParams(location.search).get("f") || "").trim();
+
   if (!f) {
     msg.textContent = "No se recibió nombre de archivo.";
+  } else if (f.includes("..") || f.startsWith("/") || /^[a-z]+:/i.test(f)) {
+    msg.textContent = "Ruta no válida.";
   } else {
-    const src = "Audios/" + encodeURIComponent(f);
+    const src = f.split("/").map(encodeURIComponent).join("/");
     a.src = src;
     a.addEventListener("error", () => {
       msg.textContent = "No se pudo cargar: " + src;
